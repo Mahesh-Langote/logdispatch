@@ -5,6 +5,25 @@ on:
     branches: [ "main" ]
 
 jobs:
+  verify-java8:
+    name: Verify Legacy (Java 8 / Spring Boot 2)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v5
+        with:
+          java-version: '8'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Make mvnw executable
+        run: chmod +x mvnw
+
+      - name: Build and Test Legacy Modules with Maven
+        run: ./mvnw clean install -B -V -pl logdispatch-core,logdispatch-spring-boot2-starter -am -Dgpg.skip=true
+
   build:
     name: Verify Main (Java ${{ matrix.java-version }})
     runs-on: ubuntu-latest
@@ -33,5 +52,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: logdispatch-artifacts
-          path: target/*.jar
+          path: '**/target/*.jar'
           retention-days: 5

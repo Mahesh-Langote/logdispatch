@@ -2,7 +2,7 @@
 
 [![Maven Central](https://img.shields.io/maven-central/v/in.maheshlangote/logdispatch-spring-boot-starter)](https://central.sonatype.com/artifact/in.maheshlangote/logdispatch-spring-boot-starter)
 [![CI](https://github.com/Mahesh-Langote/logdispatch/actions/workflows/logdispatch-pr-gate.yml/badge.svg?branch=main)](https://github.com/Mahesh-Langote/logdispatch/actions)
-[![Java](https://img.shields.io/badge/Java-17%2B-blue?logo=openjdk)](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
+[![Java](https://img.shields.io/badge/Java-8%2B%20%7C%2017%2B-blue?logo=openjdk)](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A lightweight, zero-configuration **Application Performance Monitoring (APM) client** for Spring Boot.
@@ -28,14 +28,40 @@ It uses Spring AOP and Servlet Filters to automatically capture HTTP errors, lat
 
 # Installation
 
-Add the dependency to your `pom.xml`:
+Choose the starter that matches your Spring Boot and Java version:
+
+| Artifact | Spring Boot | Java | Servlet API |
+| :--- | :--- | :--- | :--- |
+| `logdispatch-spring-boot-starter` | **3.x** | **17+** | `jakarta.servlet` |
+| `logdispatch-spring-boot2-starter` | **2.x** | **8+** | `javax.servlet` |
+
+### Spring Boot 3.x (Java 17+)
 
 ```xml
 <dependency>
     <groupId>in.maheshlangote</groupId>
     <artifactId>logdispatch-spring-boot-starter</artifactId>
-    <version>1.2.1</version>
+    <version>1.4.0</version>
 </dependency>
+```
+
+### Legacy: Spring Boot 2.x (Java 8+)
+
+```xml
+<dependency>
+    <groupId>in.maheshlangote</groupId>
+    <artifactId>logdispatch-spring-boot2-starter</artifactId>
+    <version>1.4.0</version>
+</dependency>
+```
+
+## Module Architecture
+
+```text
+logdispatch/
+├── logdispatch-core/                  # Java 8 shared models, context, Logback appender & telemetry core
+├── logdispatch-spring-boot-starter/   # Spring Boot 3.x / Java 17+ (jakarta.servlet)
+└── logdispatch-spring-boot2-starter/  # Spring Boot 2.x / Java 8+ (javax.servlet)
 ```
 
 ## Configuration

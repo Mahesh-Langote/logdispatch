@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-16
+### Added
+- **Legacy Java 8 & Spring Boot 2.x Support (`logdispatch-spring-boot2-starter`)**: Introduced a dedicated `javax.servlet` starter targeting Java 8+ and Spring Boot 2.x with `META-INF/spring.factories` auto-configuration.
+- **Multi-Module Architecture (`logdispatch-core`)**: Extracted shared DTOs, thread-local context, Logback appender, configuration properties, and core telemetry/aspect/health support into a Java 8 `logdispatch-core` module shared across both starters.
+- **Java 8 CI Verification**: Added a JDK 8 build and test job in GitHub Actions alongside Java 17 and Java 21.
+
 ## [1.3.3] - 2026-10-04
 ### Fixed
 - **Filter-Level Exception Severity Resolution**: Fixed an issue where exceptions thrown during servlet filter execution (e.g. `UserTypeHeaderFilter` invoking `HeaderService`) were misclassified as `WARNING` because the AOP aspect captured the exception before reaching a controller. Filter-level errors now correctly receive `HTTP_FILTER_ERROR`.
