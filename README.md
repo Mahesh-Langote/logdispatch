@@ -5,6 +5,8 @@
 [![Java](https://img.shields.io/badge/Java-8%2B%20%7C%2017%2B-blue?logo=openjdk)](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+[Installation](#installation) • [Configuration](#configuration) • [Recommendations](RECOMMENDED_SETTINGS.md) • [Severity Guide](SEVERITY_GUIDE.md) • [Troubleshooting](TROUBLESHOOTING.md) • [Testing](TESTING.md) • [Changelog](CHANGELOG.md)
+
 A lightweight, zero-configuration **Application Performance Monitoring (APM) client** for Spring Boot.
 
 It uses Spring AOP and Servlet Filters to automatically capture HTTP errors, latency profiling, response byte counts, system health, developer execution logs, request IP addresses (`requestIp`), and transaction correlation IDs (`traceId`), dispatching them asynchronously to your centralized APM server.
@@ -225,7 +227,7 @@ Every event is pushed as a `POST` request to the configured `server-url`.
 | `requestIp` | String | Remote caller IP address (`X-Forwarded-For` or remote addr, or `"MASKED"`) |
 | `isError` | Boolean | `true` if HTTP status $\ge 400$, `false` if successful ($200\text{ OK}$) |
 | `isDeprecated` | Boolean | `true` if method/class is annotated with `@Deprecated` |
-| `severity` | String | `SUCCESS`, `WARNING`, `CRITICAL`, `SECURITY`, `HTTP_FILTER_ERROR`, `ERROR`, `INFO` (see [Severity Guide](SEVERITY_GUIDE.md)) |
+| `severity` | String | `FATAL`, `CRITICAL`, `ERROR`, `SECURITY`, `HTTP_FILTER_ERROR`, `WARNING`, `SUCCESS`, `INFO`, `DEBUG` (see [Severity Guide](SEVERITY_GUIDE.md)) |
 | `tags` | Array | System tags + custom annotation tags + dynamic runtime tags |
 | `statusCode` | Number | HTTP status code (e.g. 200, 400, 403, 500) |
 | `errorType` | String | Exception class name, HTTP reason (e.g. `Unauthorized`, `NotFound`), or `SUCCESS` |

@@ -6,8 +6,11 @@ This guide defines the standard severity levels used by **LogDispatch** so teams
 
 ## Severity Standard for Developers
 
+All values from [`LogSeverity`](logdispatch-core/src/main/java/in/maheshlangote/logdispatch/annotation/LogSeverity.java):
+
 | Severity | When to use | Examples |
 | :--- | :--- | :--- |
+| `FATAL` | Catastrophic application failure causing total service outage, unrecoverable startup failure, or crash | Core service crash, out-of-memory failure, critical bootstrap failure, database cluster unreachable |
 | `CRITICAL` | System failure or data-loss risk that needs immediate attention | Internal Server Error (HTTP 500), database down, payment failure, unhandled exception |
 | `ERROR` | A known API failure that you consider important. Manually added by the developer based on how critical the API is | Third-party API call failed, order creation failed, validation failed unexpectedly |
 | `SECURITY` | Suspected attack, abuse or unauthorized access | Repeated Invalid OTP from the same user or IP, invalid or tampered token, access denied on a protected resource |
@@ -15,16 +18,8 @@ This guide defines the standard severity levels used by **LogDispatch** so teams
 | `WARNING` | Something is off but the request still worked or the user can recover | Occasional Invalid OTP, non-user-friendly error message shown to users, deprecated API used, slow response |
 | `SUCCESS` | A successful operation worth tracking | Payment completed, user registered, critical API call succeeded |
 | `INFO` | Normal informational logs | Request received, user logged in, scheduled job started |
-
-### Additional Enum Levels in `LogSeverity`
-
-[`LogSeverity`](logdispatch-core/src/main/java/in/maheshlangote/logdispatch/annotation/LogSeverity.java) also provides three specialized values:
-
-| Severity | Purpose |
-| :--- | :--- |
-| `DEFAULT` | Automatic severity calculation based on HTTP status code and request layer (default on `@LogDispatch`). |
-| `DEBUG` | Fine-grained diagnostic events used during deep debugging. |
-| `FATAL` | Catastrophic application failure causing total service outage or crash. |
+| `DEBUG` | Fine-grained diagnostic events used during deep debugging or troubleshooting specific endpoints | Detailed payload inspection, step-by-step state trace, temporary diagnostic endpoint |
+| `DEFAULT` | Automatic severity calculation based on HTTP status code and request layer (default on `@LogDispatch`) | Standard controllers/endpoints where automatic `SUCCESS` / `WARNING` / `CRITICAL` / `SECURITY` / `HTTP_FILTER_ERROR` resolution is desired |
 
 ---
 
