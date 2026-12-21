@@ -26,6 +26,16 @@ It uses Spring AOP and Servlet Filters to automatically capture HTTP errors, lat
 
 ---
 
+## Documentation & Guides
+
+* [Severity Standard & Developer Guide](SEVERITY_GUIDE.md) — Recommended severity levels (`CRITICAL`, `ERROR`, `SECURITY`, `HTTP_FILTER_ERROR`, `WARNING`, `SUCCESS`, `INFO`), when to use each, and `@LogDispatch` examples.
+* [Recommended Settings Guide](RECOMMENDED_SETTINGS.md) — Recommended configurations for Production, Staging, and Local Dev, including header masking, path/logger exclusions, and performance tuning.
+* [Troubleshooting Guide](TROUBLESHOOTING.md) — Fixes for missing logs, duplicate events, masked headers, and noisy third-party loggers.
+* [Testing Guidelines](TESTING.md) — Standards for running and writing unit tests.
+* [Changelog](CHANGELOG.md) · [Security Policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+
+---
+
 # Installation
 
 Choose the starter that matches your Spring Boot and Java version:
@@ -65,6 +75,8 @@ logdispatch/
 ```
 
 ## Configuration
+
+> **Tip:** Looking for production-ready defaults? See the [Recommended Settings Guide](RECOMMENDED_SETTINGS.md).
 
 ### application.yml
 
@@ -213,7 +225,7 @@ Every event is pushed as a `POST` request to the configured `server-url`.
 | `requestIp` | String | Remote caller IP address (`X-Forwarded-For` or remote addr, or `"MASKED"`) |
 | `isError` | Boolean | `true` if HTTP status $\ge 400$, `false` if successful ($200\text{ OK}$) |
 | `isDeprecated` | Boolean | `true` if method/class is annotated with `@Deprecated` |
-| `severity` | String | `SUCCESS`, `WARNING`, `CRITICAL`, `SECURITY`, `HTTP_FILTER_ERROR`, `ERROR`, `INFO` |
+| `severity` | String | `SUCCESS`, `WARNING`, `CRITICAL`, `SECURITY`, `HTTP_FILTER_ERROR`, `ERROR`, `INFO` (see [Severity Guide](SEVERITY_GUIDE.md)) |
 | `tags` | Array | System tags + custom annotation tags + dynamic runtime tags |
 | `statusCode` | Number | HTTP status code (e.g. 200, 400, 403, 500) |
 | `errorType` | String | Exception class name, HTTP reason (e.g. `Unauthorized`, `NotFound`), or `SUCCESS` |
@@ -236,7 +248,7 @@ Every event is pushed as a `POST` request to the configured `server-url`.
 
 ### 1. Custom Annotation Metadata & Tags (`@LogDispatch`)
 
-Override default metadata (`feature`, `api`, `function`, `severity`, `tags`) with custom values:
+Override default metadata (`feature`, `api`, `function`, `severity`, `tags`) with custom values (see the [Severity Standard & Developer Guide](SEVERITY_GUIDE.md) for when to use each severity):
 
 ```java
 import in.maheshlangote.logdispatch.annotation.LogDispatch;
