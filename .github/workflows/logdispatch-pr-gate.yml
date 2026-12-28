@@ -1,13 +1,14 @@
 name: LogDispatch PR Gate
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [ "main" ]
     types: [ opened, synchronize, reopened ]
 
-# Cancel in-progress runs for the same PR to save resources
+# Cancel in-progress runs for the same PR or manually triggered ref to save resources
 concurrency:
-  group: ci-${{ github.event.pull_request.number }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
