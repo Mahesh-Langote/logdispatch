@@ -103,3 +103,52 @@ jobs:
           name: logdispatch-artifacts
           path: '**/target/*.jar'
           retention-days: 5
+
+  security-scan:
+    name: Security Scan (Trivy & OSV-Scanner)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Make mvnw executable
+        run: chmod +x mvnw
+
+      - name: Build & Generate CycloneDX SBOM
+        run: |
+          ./mvnw install -B -DskipTests -Dgpg.skip=true -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn
+          ./mvnw org.cyclonedx:cyclonedx-maven-plugin:2.9.3:makeAggregateBom -B -DoutputFormat=json -DoutputName=bom -DskipTests -Dgpg.skip=true -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn
+
+      - name: Run Trivy (CVEs, secrets & misconfigurations)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          scanners: 'vuln,secret,misconfig'
+          severity: 'CRITICAL,HIGH,MEDIUM'
+          format: 'table'
+          # Report-only by default (Boot 2.7.18 is EOL and may report known CVEs).
+          # Change exit-code to '1' to fail PRs on findings.
+          exit-code: '0'
+
+      - name: Run OSV-Scanner on CycloneDX SBOM (CVEs & MAL-* malicious packages)
+        # Report-only by default; remove continue-on-error to fail PRs on findings.
+        continue-on-error: true
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/src" ghcr.io/google/osv-scanner:latest \
+            scan source --lockfile=/src/target/bom.json
+
+      - name: Upload CycloneDX SBOM
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cyclonedx-sbom
+          path: target/bom.json
+          retention-days: 7
